@@ -74,7 +74,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 | Variable | Required to build? | Behavior when empty |
 | --- | --- | --- |
 | `DATABASE_URL` | No | Submit still validates and returns a `DEMO-` confirmation that was **not** persisted |
-| `SENTRY_DSN` | No | Errors log to the server; Sentry is not initialized |
+| `SENTRY_DSN` | No | Errors log to the server. Add `@sentry/nextjs` on the claimed Vercel project when a real DSN exists |
 | `RESEND_API_KEY` | No | No email is sent |
 | `NEXT_PUBLIC_APP_URL` | No | Receipt text falls back to `http://localhost:3000` |
 
@@ -104,7 +104,7 @@ Do not put secrets in `wrangler.jsonc`. This worker is optional for the Next.js 
 
 ## Connect hosting (required before merge)
 
-Vercel is **not** assumed to be linked. Do not invent a production domain. After this branch is pushed, the owner (or a Vercel Git integration) must create a **preview** deployment.
+Do not invent a production domain. Do not merge to `main` until a live Preview URL exists and the owner approves. Anonymous CLI deploys (`vercel deploy --temporary --yes --prebuilt`) create a claimable `*.vercel.app` URL — claim it into the CODEAMANI LABS Vercel team, then `vercel login` and `vercel link --yes --repo`. Do **not** run `vercel --prod` for this first cut.
 
 ### If the GitHub repo is not yet connected to Vercel
 
