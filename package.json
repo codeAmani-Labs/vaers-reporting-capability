@@ -4,10 +4,14 @@
   "private": true,
   "description": "CODEAMANI LABS LLC capability demo of a modernized VAERS-style reporting UX. Synthetic data only. Not a CDC product.",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --hostname 0.0.0.0 --port 3251",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "next start --hostname 0.0.0.0 --port 3251",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint",
+    "hazina:inject": "hazina inject vaers-reporting-capability",
+    "hazina:check": "hazina inject vaers-reporting-capability --check"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",
@@ -26,5 +30,18 @@
     "eslint-config-next": "16.3.1",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "codeamani": {
+    "productName": "VAERS-style reporting capability demo",
+    "productSlug": "vaers-reporting-capability",
+    "hazinaProject": "vaers-reporting-capability",
+    "fleetToolingBind": "grok-fleet",
+    "defaultPort": 3251,
+    "host": "0.0.0.0",
+    "platform": "linux-first",
+    "themeStorageKey": "vaers-capability-theme",
+    "kitchenSink": false,
+    "capabilityDemo": true,
+    "notPastPerformance": true
   }
 }

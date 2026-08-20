@@ -33,9 +33,10 @@ yarn-error.log*
 .env.local
 .env.*.local
 
-# vercel / netlify local state
+# vercel / netlify / neon local state
 .vercel
 .netlify
+.neon
 
 # typescript
 *.tsbuildinfo
@@ -44,3 +45,4 @@ next-env.d.ts
 # cloudflare worker local state
 worker/.wrangler
 worker/.dev.vars
+.env*
