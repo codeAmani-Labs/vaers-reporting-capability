@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4efe4;
+  --ink: #132033;
+  --muted: #3d4d5f;
+  --teal: #0c5c55;
+  --teal-ink: #063833;
+  --sand: #e7dcc6;
+  --card: #fffdf8;
+  --line: #c9bea8;
+  --banner: #3a2a00;
+  --banner-bg: #f3d27a;
+  --danger: #8a1c12;
+  --danger-bg: #fde8e4;
+  --focus: #0c5c55;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-teal: var(--teal);
+  --color-teal-ink: var(--teal-ink);
+  --color-sand: var(--sand);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-banner: var(--banner);
+  --color-banner-bg: var(--banner-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-source-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-source-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.serif {
+  font-family: var(--font-source-serif), "Source Serif 4", ui-serif, Georgia, serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 80;
+  background: var(--ink);
+  color: white;
+  padding: 0.5rem 0.85rem;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
